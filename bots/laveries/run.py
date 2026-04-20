@@ -100,6 +100,9 @@ def run(
             rows.append(to_row(details))
 
     df = pd.DataFrame(rows)
+    for col in ("ca_dernier", "annee_ca_dernier", "ca_n_1", "ca_n_2", "ca_n_3"):
+        if col in df.columns:
+            df[col] = df[col].astype("Int64")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(out_path, sep=";", index=False, encoding="utf-8-sig")
     print(f"[done] {len(df)} laveries \u2192 {out_path}")
